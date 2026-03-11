@@ -1,0 +1,84 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@using Kursadarbs_V4.Models
+@using Newtonsoft.Json
+@using System.Linq
+@using Microsoft.AspNetCore.Http
+
+@{
+    int cartCount = 0;
+    try
+    {
+        var sessionCartJson = Context?.Session?.GetString("CartSession");
+        if (!string.IsNullOrEmpty(sessionCartJson))
+        {
+            var cart = JsonConvert.DeserializeObject<List<Kursadarbs_V4.Models.CartItem>>(sessionCartJson)
+                       ?? new List<Kursadarbs_V4.Models.CartItem>();
+            cartCount = cart.Sum(i => i.Quantity);
+        }
+    }
+    catch
+    {
+        // Fail safe: if session access or deserialization fails, show 0
+        cartCount = 0;
+    }
+}
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Cart" asp-action="Index">
+                <span class="badge bg-secondary mb-2 mb-lg-0">@cartCount</span>
+                <i class="bi bi-cart mb-2 mb-lg-0"></i>
+            </a>
+        </li>
+
+        <!-- RĀDĀM TIKAI DESKTOP (lg+) -->
+        <li class="nav-item d-none d-lg-block">
+            <a class="nav-link mb-2 mb-lg-0"
+               asp-area="Identity"
+               asp-page="/Account/Manage/Index"
+               title="Manage">
+                Hello @User.Identity?.Name!
+                @if (User.IsInRole("Admin"))
+                {
+                    <span>(Admin)</span>
+                }
+            </a>
+        </li>
+
+        <!-- LOGOUT RĀDĀM VISUR -->
+        <li class="nav-item">
+            <form class="form-inline"
+                  asp-area="Identity"
+                  asp-page="/Account/Logout"
+                  asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button type="submit" class="nav-link btn btn-link mb-2 mb-lg-0">
+                    Logout
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Cart" asp-action="Index">
+                <span class="badge bg-secondary mb-2 mb-lg-0">@cartCount</span>
+                <i class="bi bi-cart mb-2 mb-lg-0"></i>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">
+                Register
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">
+                Login
+            </a>
+        </li>
+    }
+</ul>

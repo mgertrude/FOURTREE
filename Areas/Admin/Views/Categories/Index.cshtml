@@ -1,0 +1,37 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model IEnumerable<Kursadarbs_V4.Models.Category>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Kategorijas";
+}
+
+<h2>Kategorijas</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Pievienot jaunu kategoriju</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nosaukums</th>
+            <th>Apraksts</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var category in Model)
+        {
+            <tr>
+                <td>@category.Name</td>
+                <td>@category.Description</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@category.Id" class="btn btn-primary btn-sm">Redi??t</a>
+                    <a asp-action="Details" asp-route-id="@category.Id" class="btn btn-info btn-sm">Skat?t</a>
+                    <a asp-action="Delete" asp-route-id="@category.Id" class="btn btn-danger btn-sm">Dz?st</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,88 @@
+﻿@model Kursadarbs_V4.Models.CheckoutViewModel
+@{
+    ViewBag.Title = "Checkout";
+}
+<style>
+    body {
+        background-color: #e6f7e2;
+    }
+
+    h1 {
+        color: #1D2F1B;
+    }
+
+    .carousel-inner img {
+        height: 400px;
+        object-fit: cover;
+    }
+
+    .feature-icon {
+        font-size: 20px;
+        color: #1D2F1B;
+    }
+</style>
+<h2>Pirkumu grozs</h2>
+
+@if (!Model.CartItems.Any())
+{
+    <p>Grozs ir tukšs.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Produkts</th>
+                <th>Cena</th>
+                <th>Daudzums</th>
+                <th>Kopā</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.CartItems)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Price €</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Total €</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>Kopā: @Model.CartTotal €</h4>
+
+    <hr />
+    <h3>Piegādes informācija</h3>
+
+    <form asp-action="PlaceOrder" method="post">
+        <div class="mb-3">
+            <label for="FirstName" class="form-label">Vārds</label>
+            <input type="text" class="form-control" id="FirstName" name="FirstName" required />
+        </div>
+        <div class="mb-3">
+            <label for="LastName" class="form-label">Uzvārds</label>
+            <input type="text" class="form-control" id="LastName" name="LastName" required />
+        </div>
+        <div class="mb-3">
+            <label for="Address" class="form-label">Adrese</label>
+            <input type="text" class="form-control" id="Address" name="Address" required />
+        </div>
+        <div class="mb-3">
+            <label for="Phone" class="form-label">Telefons</label>
+            <input type="text" class="form-control" id="Phone" name="Phone" required />
+        </div>
+
+        <hr />
+        <h3>Piegādes veids</h3>
+
+        <div class="alert alert-info">
+            <strong>@Model.SelectedDelivery.Name</strong><br />
+            @Model.SelectedDelivery.Description <br />
+            Cena: <strong>@Model.SelectedDelivery.Price €</strong>
+        </div>
+
+        <button type="submit" class="btn btn-success">Pasūtīt</button>
+    </form>
+}

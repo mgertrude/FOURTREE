@@ -1,0 +1,66 @@
+﻿@model List<Kursadarbs_V4.Models.CartItem>
+@using System.Linq
+@{
+    ViewBag.Title = "Pirkumu grozs";
+}
+<style>
+    body {
+        background-color: #e6f7e2;
+    }
+
+    h1 {
+        color: #1D2F1B;
+    }
+
+    .carousel-inner img {
+        height: 400px;
+        object-fit: cover;
+    }
+
+    .feature-icon {
+        font-size: 20px;
+        color: #1D2F1B;
+    }
+</style>
+<h2>Pirkumu grozs</h2>
+
+@if (!Model.Any())
+{
+    <p>Grozs ir tukšs.</p>
+}
+else
+{
+    <form asp-action="UpdateQuantity" method="post">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Produkts</th>
+                    <th>Cena</th>
+                    <th>Daudzums</th>
+                    <th>Kopā</th>
+                    <th>Darbības</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.Price €</td>
+                        <td>
+                            <input type="hidden" name="productId" value="@item.ProductId" />
+                            <input type="number" name="quantity_@item.ProductId" value="@item.Quantity" class="form-control w-25 d-inline-block me-2" />
+                            <button formaction="@Url.Action("UpdateQuantity", "Cart")" formmethod="post" name="productId" value="@item.ProductId" class="btn btn-primary btn-sm">Update</button>
+                        </td>
+                        <td>@item.Total €</td>
+                        <td>
+                            <a asp-action="RemoveFromCart" asp-route-productId="@item.ProductId" class="btn btn-danger btn-sm">Remove</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <h4>Kopā: @Model.Sum(i => i.Total) €</h4>
+        <a asp-controller="Delivery" asp-action="Index" class="btn btn-success">Pasūtīt</a>
+    </form>
+}

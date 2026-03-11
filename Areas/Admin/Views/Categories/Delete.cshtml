@@ -1,0 +1,11 @@
+@model Kursadarbs_V4.Models.Category
+
+<h1>Delete</h1>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <p>Are you sure?</p>
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to list</a>
+</form>

@@ -1,0 +1,49 @@
+﻿@model List<Kursadarbs_V4.Models.Order>
+
+<h2>Mani pasūtījumi</h2>
+<style>
+    body {
+        background-color: #e6f7e2;
+    }
+
+    h1 {
+        color: #1D2F1B;
+    }
+
+    .carousel-inner img {
+        height: 400px;
+        object-fit: cover;
+    }
+</style>
+@if (!Model.Any())
+{
+    <p>Jums vēl nav veikts neviens pasūtījums.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Pasūtījuma Nr.</th>
+                <th>Datums</th>
+                <th>Piegāde</th>
+                <th>Kopā (€)</th>
+                <th>Statuss</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>#@order.Id</td>
+                    <td>@order.OrderDate.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@order.DeliveryType.Name</td>
+                    <td>@order.TotalPrice €</td>
+                    <td>
+                        <span class="badge bg-info">@order.Status</span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

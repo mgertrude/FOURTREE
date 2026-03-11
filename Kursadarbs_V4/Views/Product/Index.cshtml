@@ -1,0 +1,93 @@
+﻿@model IEnumerable<Kursadarbs_V4.Models.Product>
+@{
+    ViewBag.Title = "Produkti";
+    var categories = ViewBag.Categories as List<Kursadarbs_V4.Models.Category> ?? new List<Kursadarbs_V4.Models.Category>();
+    int? selectedCategory = ViewBag.SelectedCategory as int?;
+}
+<style>
+    body {
+        background-color: #e6f7e2;
+    }
+
+    h1 {
+        color: #1D2F1B;
+    }
+
+    .carousel-inner img {
+        height: 400px;
+        object-fit: cover;
+    }
+
+    .feature-icon {
+        font-size: 20px;
+        color: #1D2F1B;
+    }
+
+    .btn-green {
+        background-color: #2c5e1a;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 14px;
+    }
+
+        .btn-green:hover {
+            background-color: #1f4412;
+            color: #fff;
+        }
+
+    .btn-green-outline {
+        background-color: transparent;
+        border: 1px solid #2c5e1a;
+        color: #2c5e1a;
+    }
+
+        .btn-green-outline:hover {
+            background-color: #2c5e1a;
+            color: white;
+        }
+
+
+
+        .price {
+            font-weight: 600;
+            font-size: 18px;
+            color: #1D2F1B;
+        }
+</style>
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-secondary @(selectedCategory == null ? "active" : "")">Visas kategorijas</a>
+    @foreach (var cat in categories)
+    {
+        <a asp-action="Index" asp-route-categoryId="@cat.Id" class="btn btn-secondary @(selectedCategory == cat.Id ? "active" : "")">@cat.Name</a>
+    }
+</div>
+
+<div class="row">
+    @foreach (var product in Model)
+    {
+        <div class="col-md-4">
+            <a asp-action="Details" asp-route-id="@product.Id" class="text-decoration-none text-dark">
+            <div class="card mb-3">
+                @if (!string.IsNullOrEmpty(product.ImagePath))
+                {
+                    <img src="/images/products/@product.ImagePath" class="card-img-top" style="height:200px; object-fit:cover;" />
+                }
+                <div class="card-body">
+                    <h5>@product.Name</h5>
+                    <p>@product.Description</p>
+                    <p><strong>@product.Price €</strong></p>
+                    <br />
+                        <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                            <input type="hidden" name="productId" value="@product.Id" />
+                            <button type="submit" class="btn btn-green w-100 mt-2">
+                                Pievienot grozam
+                            </button>
+                        </form>
+                </div>
+            </div>
+            </a>
+        </div>
+    }
+</div>

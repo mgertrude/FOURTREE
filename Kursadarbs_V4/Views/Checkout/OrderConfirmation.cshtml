@@ -1,0 +1,50 @@
+﻿@model Kursadarbs_V4.Models.Order
+
+@{
+    ViewBag.Title = "Pasūtījums veiksmīgs";
+}
+
+<h2>🎉 Pasūtījums veiksmīgi izveidots!</h2>
+
+<p><strong>Pasūtījuma ID:</strong> @Model.Id</p>
+<p><strong>Datums:</strong> @Model.OrderDate</p>
+
+<hr />
+
+<h4>Piegāde</h4>
+<p>
+    <strong>Veids:</strong> @Model.DeliveryType.Name <br />
+    <strong>Cena:</strong> @Model.DeliveryType.Price €
+</p>
+
+<hr />
+
+<h4>Preces</h4>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Produkts</th>
+            <th>Daudzums</th>
+            <th>Cena</th>
+            <th>Kopā</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderItems)
+        {
+            <tr>
+                <td>@item.Product.Name</td>
+                <td>@item.Quantity</td>
+                <td>@item.PriceAtPurchase €</td>
+                <td>@(item.Quantity* item.PriceAtPurchase) €</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>Kopējā summa: <strong>@Model.TotalPrice €</strong></h4>
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">
+    Atgriezties uz sākumu
+</a>

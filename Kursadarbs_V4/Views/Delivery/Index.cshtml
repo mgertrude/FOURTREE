@@ -1,0 +1,44 @@
+﻿@model IEnumerable<DeliveryType>
+
+<style>
+    body {
+        background-color: #e6f7e2;
+    }
+
+    h1 {
+        color: #1D2F1B;
+    }
+
+    .carousel-inner img {
+        height: 400px;
+        object-fit: cover;
+    }
+
+    .feature-icon {
+        font-size: 20px;
+        color: #1D2F1B;
+    }
+</style>
+<h2>Select Delivery Method</h2>
+
+<form asp-action="Select" method="post">
+    @foreach (var delivery in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <input type="radio"
+                       name="deliveryTypeId"
+                       value="@delivery.Id"
+                       required />
+
+                <strong>@delivery.Name</strong><br />
+                <span>@delivery.Description</span><br />
+                <span>Price: €@delivery.Price</span>
+            </div>
+        </div>
+    }
+
+    <button type="submit" class="btn btn-primary">
+        Continue to Checkout
+    </button>
+</form>
